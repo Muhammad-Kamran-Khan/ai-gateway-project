@@ -1,0 +1,653 @@
+[
+  {
+    "table_name": "edge_gateway_config",
+    "column_name": "gateway_token",
+    "data_type": "character varying",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "edge_gateway_config",
+    "column_name": "config",
+    "data_type": "jsonb",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_credentials",
+    "column_name": "user_email",
+    "data_type": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_credentials",
+    "column_name": "gateway_token",
+    "data_type": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_credentials",
+    "column_name": "api_keys",
+    "data_type": "jsonb",
+    "is_nullable": "YES",
+    "column_default": "'{}'::jsonb"
+  },
+  {
+    "table_name": "gateway_credentials",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "gateway_dlp_policies",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO",
+    "column_default": "uuid_generate_v4()"
+  },
+  {
+    "table_name": "gateway_dlp_policies",
+    "column_name": "gateway_id",
+    "data_type": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_dlp_policies",
+    "column_name": "category",
+    "data_type": "character varying",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_dlp_policies",
+    "column_name": "prompt_action",
+    "data_type": "USER-DEFINED",
+    "is_nullable": "YES",
+    "column_default": "'block'::dlp_action"
+  },
+  {
+    "table_name": "gateway_dlp_policies",
+    "column_name": "response_action",
+    "data_type": "USER-DEFINED",
+    "is_nullable": "YES",
+    "column_default": "'flag'::dlp_action"
+  },
+  {
+    "table_name": "gateway_dlp_policies",
+    "column_name": "is_enabled",
+    "data_type": "boolean",
+    "is_nullable": "YES",
+    "column_default": "true"
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO",
+    "column_default": "uuid_generate_v4()"
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "gateway_id",
+    "data_type": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "request_id",
+    "data_type": "character varying",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "provider",
+    "data_type": "character varying",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "model",
+    "data_type": "character varying",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "duration_ms",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "status_code",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "cache_status",
+    "data_type": "character varying",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "tokens_prompt",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": "0"
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "tokens_completion",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": "0"
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "dlp_action",
+    "data_type": "USER-DEFINED",
+    "is_nullable": "YES",
+    "column_default": "'ignore'::dlp_action"
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "dlp_policy_triggered",
+    "data_type": "character varying",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "user_ip",
+    "data_type": "character varying",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "gateway_logs",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO",
+    "column_default": "uuid_generate_v4()"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "user_id",
+    "data_type": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "name",
+    "data_type": "character varying",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "gateway_token",
+    "data_type": "character varying",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "api_keys",
+    "data_type": "jsonb",
+    "is_nullable": "YES",
+    "column_default": "'{}'::jsonb"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "cache_enabled",
+    "data_type": "boolean",
+    "is_nullable": "YES",
+    "column_default": "true"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "cache_ttl_seconds",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": "3600"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "collect_logs",
+    "data_type": "boolean",
+    "is_nullable": "YES",
+    "column_default": "true"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "rate_limit_per_minute",
+    "data_type": "integer",
+    "is_nullable": "YES",
+    "column_default": "15"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "plan_type",
+    "data_type": "USER-DEFINED",
+    "is_nullable": "YES",
+    "column_default": "'free'::gateway_plan"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "gateways",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES",
+    "column_default": "now()"
+  }
+]
+
+Relationships
+[
+  {
+    "source_table": "gateway_dlp_policies",
+    "source_column": "gateway_id",
+    "target_table": "gateways",
+    "target_column": "id"
+  },
+  {
+    "source_table": "gateway_logs",
+    "source_column": "gateway_id",
+    "target_table": "gateways",
+    "target_column": "id"
+  }
+]
+
+-- Create fallback chains table
+CREATE TABLE IF NOT EXISTS gateway_fallback_chains (
+  id uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
+  gateway_id uuid NOT NULL REFERENCES gateways(id) ON DELETE CASCADE,
+  name varchar(255) NOT NULL DEFAULT 'Default Chain',
+  modality varchar(20) NOT NULL DEFAULT 'text',
+  chain_config jsonb NOT NULL DEFAULT '[]',
+  is_active boolean NOT NULL DEFAULT true,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+
+-- Unique index: one active chain per gateway per modality
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_chain_per_gateway_modality
+ON gateway_fallback_chains(gateway_id, modality)
+WHERE is_active = true;
+
+-- Extend gateways table
+ALTER TABLE gateways ADD COLUMN IF NOT EXISTS request_timeout_ms integer DEFAULT 30000;
+ALTER TABLE gateways ADD COLUMN IF NOT EXISTS retry_on_status text[] DEFAULT ARRAY['429','500','502','503'];
+
+-- RLS
+ALTER TABLE gateway_fallback_chains ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Users manage own chains" ON gateway_fallback_chains;
+
+CREATE POLICY "Users manage own chains" ON gateway_fallback_chains
+  FOR ALL USING (
+    gateway_id IN (SELECT id FROM gateways WHERE user_id = auth.uid())
+  );
+
+-- DLP unique constraint (needed for upsert)
+ALTER TABLE gateway_dlp_policies
+  DROP CONSTRAINT IF EXISTS gateway_dlp_policies_gateway_id_category_key;
+ALTER TABLE gateway_dlp_policies
+  ADD CONSTRAINT gateway_dlp_policies_gateway_id_category_key
+  UNIQUE (gateway_id, category);
+
+-- Allow gateway to insert logs (C++ uses anon key)
+DROP POLICY IF EXISTS "gateway_can_insert_logs" ON gateway_logs;
+
+CREATE POLICY "gateway_can_insert_logs" ON gateway_logs
+  FOR INSERT WITH CHECK (true);
+
+-- ============================================================================
+--  AI Gateway — Scale Migration SQL
+--  Run this in Supabase SQL Editor (Dashboard → SQL Editor → New query)
+--  Safe to run multiple times — all statements use IF NOT EXISTS / IF EXISTS
+-- ============================================================================
+
+-- ─────────────────────────────────────────────────────────────────────────────
+--  SECTION 1 : MISSING COLUMNS
+--  The C++ code now reads request_timeout_ms and retry_on_status from config.
+--  These were in the previous migration — adding them here as idempotent ALTER.
+-- ─────────────────────────────────────────────────────────────────────────────
+ALTER TABLE gateways
+  ADD COLUMN IF NOT EXISTS request_timeout_ms  integer    DEFAULT 30000,
+  ADD COLUMN IF NOT EXISTS retry_on_status     text[]     DEFAULT ARRAY['429','500','502','503'];
+
+
+-- ─────────────────────────────────────────────────────────────────────────────
+--  SECTION 2 : FALLBACK CHAINS TABLE  (idempotent)
+-- ─────────────────────────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS gateway_fallback_chains (
+  id          uuid         PRIMARY KEY DEFAULT uuid_generate_v4(),
+  gateway_id  uuid         NOT NULL REFERENCES gateways(id) ON DELETE CASCADE,
+  name        varchar(255) NOT NULL DEFAULT 'Default Chain',
+  modality    varchar(20)  NOT NULL DEFAULT 'text',      -- 'text' | 'image'
+  chain_config jsonb       NOT NULL DEFAULT '[]',
+  is_active   boolean      NOT NULL DEFAULT true,
+  created_at  timestamptz  DEFAULT now(),
+  updated_at  timestamptz  DEFAULT now()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_chain_per_gateway_modality
+  ON gateway_fallback_chains(gateway_id, modality)
+  WHERE is_active = true;
+
+ALTER TABLE gateway_fallback_chains ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Users manage own chains" ON gateway_fallback_chains;
+CREATE POLICY "Users manage own chains" ON gateway_fallback_chains
+  FOR ALL USING (
+    gateway_id IN (SELECT id FROM gateways WHERE user_id = auth.uid())
+  );
+
+-- DLP unique constraint (needed for JS dashboard upsert)
+ALTER TABLE gateway_dlp_policies
+  DROP CONSTRAINT IF EXISTS gateway_dlp_policies_gateway_id_category_key;
+ALTER TABLE gateway_dlp_policies
+  ADD CONSTRAINT gateway_dlp_policies_gateway_id_category_key
+  UNIQUE (gateway_id, category);
+
+-- Allow C++ (anon key) to INSERT logs but NOT read/update/delete
+DROP POLICY IF EXISTS "gateway_can_insert_logs" ON gateway_logs;
+CREATE POLICY "gateway_can_insert_logs" ON gateway_logs
+  FOR INSERT WITH CHECK (true);
+
+-- Users can SELECT only their own logs
+DROP POLICY IF EXISTS "owner_logs_select" ON gateway_logs;
+CREATE POLICY "owner_logs_select" ON gateway_logs
+  FOR SELECT USING (
+    gateway_id IN (SELECT id FROM gateways WHERE user_id = auth.uid())
+  );
+
+
+-- ─────────────────────────────────────────────────────────────────────────────
+--  SECTION 3 : PERFORMANCE INDEXES
+--
+--  Without these indexes, every analytics dashboard query does a full table
+--  scan on gateway_logs.  At 1M rows this is 100–500 ms.  With these it is
+--  1–5 ms.
+-- ─────────────────────────────────────────────────────────────────────────────
+
+-- PRIMARY analytics query: "all logs for gateway X in last 7 days"
+-- Used by: loadAnalytics(), loadLogs() in dashboard
+CREATE INDEX IF NOT EXISTS idx_gateway_logs_gw_created
+  ON gateway_logs(gateway_id, created_at DESC);
+
+-- Filter by cache status (HIT/MISS/SKIP) for hit-rate calculation
+CREATE INDEX IF NOT EXISTS idx_gateway_logs_cache_status
+  ON gateway_logs(gateway_id, cache_status)
+  WHERE cache_status IS NOT NULL;
+
+-- Filter DLP blocks for security dashboard
+CREATE INDEX IF NOT EXISTS idx_gateway_logs_dlp_action
+  ON gateway_logs(gateway_id, dlp_action)
+  WHERE dlp_action != 'ignore';
+
+-- Token lookup (config resolution)
+CREATE UNIQUE INDEX IF NOT EXISTS idx_gateways_token
+  ON gateways(gateway_token);
+
+-- User's gateways
+CREATE INDEX IF NOT EXISTS idx_gateways_user_id
+  ON gateways(user_id);
+
+-- DLP policies by gateway
+CREATE INDEX IF NOT EXISTS idx_dlp_gateway_enabled
+  ON gateway_dlp_policies(gateway_id, is_enabled);
+
+-- Fallback chains by gateway
+CREATE INDEX IF NOT EXISTS idx_chains_gateway_active
+  ON gateway_fallback_chains(gateway_id, is_active);
+
+
+-- ─────────────────────────────────────────────────────────────────────────────
+--  SECTION 4 : EDGE CONFIG VIEW
+--
+--  The C++ code currently does 3 separate Supabase queries on cache miss:
+--    1. gateways WHERE gateway_token = $1
+--    2. gateway_dlp_policies WHERE gateway_id = $2
+--    3. gateway_fallback_chains WHERE gateway_id = $2
+--
+--  This view collapses them into ONE query — reduces L3 latency from 3×
+--  round-trips to 1.  C++ can SELECT * FROM edge_gateway_config WHERE
+--  gateway_token = $1 and get everything in one JSON blob.
+--
+--  HOW TO USE IN C++:  (optional optimisation — existing code still works)
+--  Replace fetch_from_supabase() body with:
+--    GET /rest/v1/edge_gateway_config?gateway_token=eq.<token>&select=*
+--  The response already has api_keys, settings, plan_type, dlp_rules,
+--  text_chain, image_chain all pre-joined.
+-- ─────────────────────────────────────────────────────────────────────────────
+DROP VIEW IF EXISTS edge_gateway_config;
+CREATE VIEW edge_gateway_config AS
+SELECT
+  g.gateway_token,
+  jsonb_build_object(
+    'gateway_id',   g.id,
+    'plan_type',    g.plan_type,
+    'api_keys',     g.api_keys,
+    'settings', jsonb_build_object(
+      'cache_enabled',      g.cache_enabled,
+      'cache_ttl_seconds',  g.cache_ttl_seconds,
+      'collect_logs',       g.collect_logs,
+      'rate_limit_per_minute', g.rate_limit_per_minute,
+      'request_timeout_ms', COALESCE(g.request_timeout_ms, 30000)
+    ),
+    'dlp_rules', COALESCE(
+      (SELECT jsonb_object_agg(
+          dp.category,
+          jsonb_build_object('prompt', dp.prompt_action, 'response', dp.response_action)
+       )
+       FROM gateway_dlp_policies dp
+       WHERE dp.gateway_id = g.id AND dp.is_enabled = true),
+      '{}'::jsonb
+    ),
+    'text_chain', COALESCE(
+      (SELECT fc.chain_config
+       FROM gateway_fallback_chains fc
+       WHERE fc.gateway_id = g.id AND fc.modality = 'text' AND fc.is_active = true
+       LIMIT 1),
+      '[]'::jsonb
+    ),
+    'image_chain', COALESCE(
+      (SELECT fc.chain_config
+       FROM gateway_fallback_chains fc
+       WHERE fc.gateway_id = g.id AND fc.modality = 'image' AND fc.is_active = true
+       LIMIT 1),
+      '[]'::jsonb
+    )
+  ) AS config
+FROM gateways g;
+
+
+-- ─────────────────────────────────────────────────────────────────────────────
+--  SECTION 5 : GATEWAY_LOGS PARTITIONING  (optional — for 10M+ rows/month)
+--
+--  At millions of users, gateway_logs grows by millions of rows per day.
+--  PostgreSQL table partitioning by month keeps each partition small,
+--  makes old-data archiving trivial, and speeds up time-range queries.
+--
+--  NOTE: This requires migrating the existing table.  Run ONLY if you are
+--  comfortable with the migration.  The non-partitioned version works fine
+--  up to ~50M rows with the indexes above.
+--
+--  To enable: remove the comment block delimiters below and run.
+-- ─────────────────────────────────────────────────────────────────────────────
+
+-- Step 1: Rename existing table
+ALTER TABLE gateway_logs RENAME TO gateway_logs_old;
+
+-- Step 2: Create partitioned parent (identical schema + PARTITION BY)
+CREATE TABLE gateway_logs (
+  id                    uuid         NOT NULL DEFAULT uuid_generate_v4(),
+  gateway_id            uuid,
+  request_id            varchar(255) NOT NULL,
+  provider              varchar(255),
+  model                 varchar(255),
+  duration_ms           integer,
+  status_code           integer,
+  cache_status          varchar(20),
+  tokens_prompt         integer      DEFAULT 0,
+  tokens_completion     integer      DEFAULT 0,
+  dlp_action            dlp_action   DEFAULT 'ignore',
+  dlp_policy_triggered  varchar(255),
+  user_ip               varchar(255),
+  created_at            timestamptz  DEFAULT now()
+) PARTITION BY RANGE (created_at);
+
+-- Step 3: Create partitions for current + next 6 months
+CREATE TABLE gateway_logs_2026_03 PARTITION OF gateway_logs
+  FOR VALUES FROM ('2026-03-01') TO ('2026-04-01');
+CREATE TABLE gateway_logs_2026_04 PARTITION OF gateway_logs
+  FOR VALUES FROM ('2026-04-01') TO ('2026-05-01');
+CREATE TABLE gateway_logs_2026_05 PARTITION OF gateway_logs
+  FOR VALUES FROM ('2026-05-01') TO ('2026-06-01');
+CREATE TABLE gateway_logs_2026_06 PARTITION OF gateway_logs
+  FOR VALUES FROM ('2026-06-01') TO ('2026-07-01');
+CREATE TABLE gateway_logs_2026_07 PARTITION OF gateway_logs
+  FOR VALUES FROM ('2026-07-01') TO ('2026-08-01');
+CREATE TABLE gateway_logs_2026_08 PARTITION OF gateway_logs
+  FOR VALUES FROM ('2026-08-01') TO ('2026-09-01');
+
+-- Step 4: Re-add indexes on the partitioned table
+CREATE INDEX ON gateway_logs(gateway_id, created_at DESC);
+CREATE INDEX ON gateway_logs(gateway_id, cache_status);
+
+-- Step 5: Copy old data
+INSERT INTO gateway_logs SELECT * FROM gateway_logs_old;
+
+-- Step 6: Re-add RLS
+ALTER TABLE gateway_logs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "gateway_can_insert_logs" ON gateway_logs FOR INSERT WITH CHECK (true);
+CREATE POLICY "owner_logs_select" ON gateway_logs FOR SELECT
+  USING (gateway_id IN (SELECT id FROM gateways WHERE user_id = auth.uid()));
+
+-- Step 7: Drop old table (ONLY after verifying row counts match)
+-- DROP TABLE gateway_logs_old;
+
+
+
+-- ─────────────────────────────────────────────────────────────────────────────
+--  SECTION 6 : VERIFY
+-- ─────────────────────────────────────────────────────────────────────────────
+SELECT 'Indexes' AS section,
+       indexname, tablename
+FROM   pg_indexes
+WHERE  tablename IN ('gateway_logs','gateways','gateway_dlp_policies','gateway_fallback_chains')
+ORDER BY tablename, indexname;
+
+SELECT 'View' AS section, viewname FROM pg_views WHERE viewname = 'edge_gateway_config';
+
+-- ============================================================================
+--  ENABLE AUTOMATIC CASCADING DELETES FOR USERS
+-- ============================================================================
+
+-- 1. Link gateways table to auth.users (If user is deleted, delete their gateways)
+ALTER TABLE public.gateways
+  DROP CONSTRAINT IF EXISTS gateways_user_id_fkey;
+  
+ALTER TABLE public.gateways
+  ADD CONSTRAINT gateways_user_id_fkey
+  FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+-- 2. Link gateway_logs to gateways (If gateway is deleted, delete its logs)
+ALTER TABLE public.gateway_logs
+  DROP CONSTRAINT IF EXISTS gateway_logs_gateway_id_fkey;
+  
+ALTER TABLE public.gateway_logs
+  ADD CONSTRAINT gateway_logs_gateway_id_fkey
+  FOREIGN KEY (gateway_id) REFERENCES public.gateways(id) ON DELETE CASCADE;
+
+-- 3. Link gateway_dlp_policies to gateways (If gateway is deleted, delete its DLP rules)
+ALTER TABLE public.gateway_dlp_policies
+  DROP CONSTRAINT IF EXISTS gateway_dlp_policies_gateway_id_fkey;
+  
+ALTER TABLE public.gateway_dlp_policies
+  ADD CONSTRAINT gateway_dlp_policies_gateway_id_fkey
+  FOREIGN KEY (gateway_id) REFERENCES public.gateways(id) ON DELETE CASCADE;
+
+-- Note: gateway_fallback_chains already has ON DELETE CASCADE in your schema, so it is safe!
+
+-- Creates a blazingly fast lookup index specifically for exact equality checks
+CREATE INDEX idx_gateways_token_hash ON gateways USING HASH (gateway_token);
+-- 1. Naye columns add karein gateways table mein
+ALTER TABLE public.gateways
+  ADD COLUMN IF NOT EXISTS stripe_customer_id text,
+  ADD COLUMN IF NOT EXISTS stripe_subscription_id text,
+  ADD COLUMN IF NOT EXISTS stripe_status text DEFAULT 'incomplete',
+  ADD COLUMN IF NOT EXISTS trial_ends_at timestamptz,
+  ADD COLUMN IF NOT EXISTS current_period_end timestamptz;
+
+-- 2. View Update (Backend Enforcement Logic)
+CREATE OR REPLACE VIEW edge_gateway_config AS
+SELECT
+  g.gateway_token,
+  jsonb_build_object(
+    'gateway_id',   g.id,
+    
+    -- LOGIC 1: Plan Downgrade
+    'plan_type',    CASE 
+                      WHEN g.plan_type = 'premium' AND g.stripe_status NOT IN ('trialing', 'active') THEN 'free'
+                      ELSE g.plan_type 
+                    END,
+                    
+    'api_keys',     g.api_keys,
+    'settings', jsonb_build_object(
+      'cache_enabled',      g.cache_enabled,
+      'cache_ttl_seconds',  g.cache_ttl_seconds,
+      'collect_logs',       g.collect_logs,
+      -- LOGIC 2: Rate Limit Downgrade
+      'rate_limit_per_minute', CASE 
+                                 WHEN g.plan_type = 'premium' AND g.stripe_status NOT IN ('trialing', 'active') THEN 15 
+                                 ELSE COALESCE(g.rate_limit_per_minute, 15)
+                               END,
+      'request_timeout_ms', COALESCE(g.request_timeout_ms, 30000)
+    ),
+    
+    -- LOGIC 3: Backend Enforcement for DLP (Free users ka DLP backend process nahi karega)
+    'dlp_rules', CASE 
+                   WHEN g.plan_type = 'premium' AND g.stripe_status IN ('trialing', 'active') THEN
+                     COALESCE(
+                       (SELECT jsonb_object_agg(dp.category, jsonb_build_object('prompt', dp.prompt_action, 'response', dp.response_action))
+                        FROM gateway_dlp_policies dp
+                        WHERE dp.gateway_id = g.id AND dp.is_enabled = true),
+                       '{}'::jsonb
+                     )
+                   ELSE '{}'::jsonb 
+                 END,
+                 
+    'text_chain', COALESCE(
+      (SELECT fc.chain_config FROM gateway_fallback_chains fc WHERE fc.gateway_id = g.id AND fc.modality = 'text' AND fc.is_active = true LIMIT 1),
+      '[]'::jsonb
+    )
+  ) AS config
+FROM gateways g;

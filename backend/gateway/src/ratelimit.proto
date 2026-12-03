@@ -1,0 +1,27 @@
+syntax = "proto3";
+package ratelimit;
+
+service RateLimiterService {
+  rpc CheckLimit (RateLimitRequest)  returns (RateLimitResponse) {}
+  rpc Refund     (RefundRequest)     returns (RefundResponse)    {}
+}
+
+message RateLimitRequest {
+  string gateway_token = 1;
+  string req_id        = 2;
+  string plan_type     = 3;
+}
+
+message RateLimitResponse {
+  bool   allowed       = 1;
+  string error_message = 2;
+}
+
+message RefundRequest {
+  string gateway_token = 1;
+  string req_id        = 2;
+}
+
+message RefundResponse {
+  bool success = 1;
+}

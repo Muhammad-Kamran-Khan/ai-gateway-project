@@ -1,0 +1,23 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Node dependencies
+**/node_modules/
+
+# Next.js generated files
+**/.next/
+**/out/
+
+# Build artifacts
+**/build/
+**/dist/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
